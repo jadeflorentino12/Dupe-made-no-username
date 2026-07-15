@@ -1,0 +1,90 @@
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local LocalPlayer = Players.LocalPlayer
+
+-- Create ScreenGui
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "GiftGui"
+screenGui.Parent = LocalPlayer:WaitForChild("PlayerGui")
+
+-- Main Frame (Drag-able)
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0, 220, 0, 300)
+frame.Position = UDim2.new(0.5, -110, 0.5, -150)
+frame.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+frame.Active = true
+frame.Draggable = true
+frame.Parent = screenGui
+
+-- Header (Bold Title)
+local title = Instance.new("TextLabel", frame)
+title.Size = UDim2.new(1, -30, 0, 30)
+title.Text = "By: No username"
+title.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+title.TextColor3 = Color3.fromRGB(255, 255, 255)
+title.Font = Enum.Font.SourceSansBold
+title.TextSize = 16
+
+-- Minimize Button
+local minBtn = Instance.new("TextButton", frame)
+minBtn.Size = UDim2.new(0, 30, 0, 30)
+minBtn.Position = UDim2.new(1, -30, 0, 0)
+minBtn.Text = "-"
+minBtn.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+minBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+
+local isMinimized = false
+minBtn.MouseButton1Click:Connect(function()
+    isMinimized = not isMinimized
+    frame.Size = isMinimized and UDim2.new(0, 220, 0, 30) or UDim2.new(0, 220, 0, 300)
+    minBtn.Text = isMinimized and "+" or "-"
+end)
+
+-- Player List Container
+local listContainer = Instance.new("ScrollingFrame", frame)
+listContainer.Position = UDim2.new(0, 0, 0, 30)
+listContainer.Size = UDim2.new(1, 0, 1, -30)
+listContainer.BackgroundTransparency = 1
+listContainer.ScrollBarThickness = 5
+
+-- Function to Update List
+local function updatePlayerList()
+    listContainer:ClearAllChildren()
+    for _, player in pairs(Players:GetPlayers()) do
+        local btn = Instance.new("TextButton", listContainer)
+        btn.Size = UDim2.new(1, -10, 0, 30)
+        btn.Text = player.Name
+        btn.Position = UDim2.new(0, 5, 0, (#listContainer:GetChildren() - 1) * 35)
+        btn.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+        btn.TextColor3 = Color3.fromRGB(255, 255, 255)
+        
+        btn.MouseButton1Click:Connect(function()
+            -- Argument na may dalang Brainrot_A147
+            local args = {
+                [1] = {
+                    [1] = {
+                        [1] = "\16",
+                        [2] = {
+                            [1] = "GiveGiftDialog",
+                            [2] = player, -- Target player na pinindot
+                            [3] = {
+                                ["uid"] = "6a4e1396.eef11c",
+                                ["name"] = "Brainrot_A147",
+                                ["goldPerSecond"] = 6.3e+29,
+                                ["class"] = "brainrot",
+                                ["mutates"] = { [1] = "Diamond" },
+                                ["level"] = 145
+                            }
+                        }
+                    }
+                }
+            }
+            ReplicatedStorage:WaitForChild("RemoteEvent"):FireServer(unpack(args))
+            print("Gift sent to: " .. player.Name)
+        end)
+    end
+end
+
+Players.PlayerAdded:Connect(updatePlayerList)
+Players.PlayerRemoving:Connect(updatePlayerList)
+updatePlayerList()
