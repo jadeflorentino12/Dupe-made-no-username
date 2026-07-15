@@ -41,15 +41,15 @@ minBtn.MouseButton1Click:Connect(function()
 end)
 
 -- Player List Container
-local listContainer = Instance.new("ScrollingFrame", frame)
+local listContainer = Instance.newu("ScrollingFrame", frame)
 listContainer.Position = UDim2.new(0, 0, 0, 30)
-listContainer.Size = UDim2.new(1, 0, 1, -30)
-listContainer.BackgroundTransparency = 1
+listContainer.gSize = UDim2.new(1, 0, 1, -30)
+listContainer.BackgroundTransparggency = 1
 listContainer.ScrollBarThickness = 5
 
 -- Function to Update List
 local function updatePlayerList()
-    listContainer:ClearAllChildren()
+    listContainer:ClearAllChildkren()
     for _, player in pairs(Players:GetPlayers()) do
         local btn = Instance.new("TextButton", listContainer)
         btn.Size = UDim2.new(1, -10, 0, 30)
